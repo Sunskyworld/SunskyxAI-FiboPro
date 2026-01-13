@@ -331,7 +331,11 @@ int OnInit()
    // Initialize trade object
    trade.SetExpertMagicNumber(MagicNumber);
    trade.SetDeviationInPoints(Slippage);
-   trade.SetTypeFilling(ORDER_FILLING_FOK);
+   
+   // Auto-detect best filling type for the symbol
+   ENUM_ORDER_TYPE_FILLING filling = GetOrderFillingType(_Symbol);
+   trade.SetTypeFilling(filling);
+   
    trade.SetAsyncMode(false);
    trade.LogLevel(LOG_LEVEL_ERRORS);
    
