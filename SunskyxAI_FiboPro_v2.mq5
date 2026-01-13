@@ -324,6 +324,26 @@ string logFileName = "";
 string dashboardObjectPrefix = "SunskyxAI_v2_";
 
 //+------------------------------------------------------------------+
+//| Get Best Order Filling Type for Symbol                           |
+//+------------------------------------------------------------------+
+ENUM_ORDER_TYPE_FILLING GetOrderFillingType(string symbol)
+{
+   // Get symbol filling modes
+   int filling = (int)SymbolInfoInteger(symbol, SYMBOL_FILLING_MODE);
+   
+   // Check what filling types are supported
+   if((filling & SYMBOL_FILLING_IOC) == SYMBOL_FILLING_IOC) {
+      return ORDER_FILLING_IOC;  // Immediate or Cancel (most compatible)
+   }
+   else if((filling & SYMBOL_FILLING_FOK) == SYMBOL_FILLING_FOK) {
+      return ORDER_FILLING_FOK;  // Fill or Kill
+   }
+   else {
+      return ORDER_FILLING_RETURN;  // Return execution
+   }
+}
+
+//+------------------------------------------------------------------+
 //| Expert initialization function                                    |
 //+------------------------------------------------------------------+
 int OnInit()
