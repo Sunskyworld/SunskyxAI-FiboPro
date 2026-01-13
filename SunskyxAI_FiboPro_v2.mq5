@@ -40,7 +40,7 @@ input double   MaxLotSize = 10.0;                    // Maximum lot size
 input double   RiskRewardRatio = 2.0;                // Minimum Risk:Reward
 input double   MaxDailyLossPercent = 5.0;            // Max daily loss (%)
 input double   MaxDrawdownPercent = 15.0;            // Max drawdown protection (%)
-input double   MinEquity = 100.0;                    // Minimum equity to trade
+input double   MinEquity = 10.0;                     // Minimum equity to trade
 
 //+------------------------------------------------------------------+
 //| INPUT PARAMETERS - TREND & REGIME DETECTION                       |
