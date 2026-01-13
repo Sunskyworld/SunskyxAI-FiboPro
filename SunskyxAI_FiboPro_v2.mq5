@@ -359,6 +359,15 @@ int OnInit()
    trade.SetAsyncMode(false);
    trade.LogLevel(LOG_LEVEL_ERRORS);
    
+   string fillingType = "";
+   if(filling == ORDER_FILLING_FOK) fillingType = "FOK";
+   else if(filling == ORDER_FILLING_IOC) fillingType = "IOC";
+   else fillingType = "RETURN";
+   
+   if(EnableDebugMode) {
+      Print("📋 Order Filling Type: ", fillingType);
+   }
+   
    // Initialize indicators - current timeframe
    handleFastMA = iMA(_Symbol, _Period, FastMA_Period, 0, MA_Method, MA_Price);
    handleMediumMA = iMA(_Symbol, _Period, MediumMA_Period, 0, MA_Method, MA_Price);
