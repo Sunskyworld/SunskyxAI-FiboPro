@@ -2035,7 +2035,6 @@ void DrawEntryMarker(datetime time, double price, string type, double score)
 //+------------------------------------------------------------------+
 void CleanOldFibonacciObjects(int keepLast)
 {
-   string fiboObjects[];
    int count = 0;
    
    for(int i = ObjectsTotal(0) - 1; i >= 0; i--) {
