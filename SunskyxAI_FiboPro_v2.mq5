@@ -1179,7 +1179,7 @@ int DetectLiquiditySweep()
    double low2 = iLow(_Symbol, _Period, 2);
    
    // Find recent swing levels
-   SwingPoint swing High = FindSwingHigh(5, 5);
+   SwingPoint swingHigh = FindSwingHigh(5, 5);
    SwingPoint swingLow = FindSwingLow(5, 5);
    
    // Bullish liquidity sweep: swept below low then closed above
