@@ -325,9 +325,15 @@ int todayTradeCount = 0;
 // Logging
 int logFileHandle = INVALID_HANDLE;
 string logFileName = "";
+int statusFileHandle = INVALID_HANDLE;
+int htmlReportHandle = INVALID_HANDLE;
+datetime lastReportUpdate = 0;
 
 // Dashboard
 string dashboardObjectPrefix = "SunskyxAI_v2_";
+
+// Last signal score (for dashboard)
+SignalScore lastSignalScore;
 
 //+------------------------------------------------------------------+
 //| Get Best Order Filling Type for Symbol                           |
