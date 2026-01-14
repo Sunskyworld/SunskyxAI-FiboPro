@@ -182,11 +182,16 @@ input bool     NewsSafeMode = false;                 // News safe mode
 //+------------------------------------------------------------------+
 input group "===== VISUALIZATION & LOGGING ====="
 input bool     ShowDashboard = true;                 // Show on-chart dashboard
+input bool     ShowDetailedScores = true;            // Show detailed score breakdown
+input bool     ShowTradeReadiness = true;            // Show % to trade threshold
 input bool     ShowSignalQuality = true;             // Show signal quality
 input bool     ShowFibonacciLevels = true;           // Show Fibonacci
 input bool     ShowEntryMarkers = true;              // Show entry markers
 input color    DashboardColor = clrDodgerBlue;       // Dashboard color
 input bool     EnableEnhancedLogging = true;         // Enhanced CSV logging
+input bool     GenerateHTMLReport = true;            // Generate HTML report
+input bool     GenerateStatusCSV = true;             // Generate status CSV
+input int      ReportUpdateSeconds = 60;             // Report update interval (seconds)
 input bool     EnableDebugMode = false;              // Debug mode
 
 //+------------------------------------------------------------------+
