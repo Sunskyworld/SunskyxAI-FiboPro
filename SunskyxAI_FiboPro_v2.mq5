@@ -129,7 +129,7 @@ input bool     RequireHTFAlignment = true;           // Require HTF alignment
 //| INPUT PARAMETERS - SMART SCORING v2                               |
 //+------------------------------------------------------------------+
 input group "===== SMART SIGNAL SCORING v2 ====="
-input double   MinSignalScore = 60.0;                // Min signal score (0-100)
+input double   MinSignalScore = 45.0;                // Min signal score (0-100) - Optimized for balance
 input double   TrendWeight = 20.0;                   // Trend alignment weight (%)
 input double   FibonacciWeight = 15.0;               // Fibonacci weight (%)
 input double   PriceActionWeight = 20.0;             // Price action weight (%)
