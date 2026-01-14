@@ -2026,24 +2026,118 @@ void LogTrade(string action, string type, double lots, double price, double sl, 
 }
 
 //+------------------------------------------------------------------+
-//| Create Dashboard                                                  |
+//| Create Enhanced Dashboard                                         |
 //+------------------------------------------------------------------+
-void CreateDashboard()
+void CreateEnhancedDashboard()
 {
    int xPos = 20;
    int yPos = 30;
    int lineHeight = 18;
+   int col2Offset = 180;
    
-   CreateLabel(dashboardObjectPrefix + "Title", xPos, yPos, "SunskyxAI v2", clrWhite, 10, "Arial Bold");
+   // Title
+   CreateLabel(dashboardObjectPrefix + "Title", xPos, yPos, "SunskyxAI v2.3", clrWhite, 11, "Arial Bold");
    yPos += lineHeight + 5;
    
-   CreateLabel(dashboardObjectPrefix + "Regime", xPos, yPos, "Regime: ", DashboardColor, 8);
+   // Symbol
+   CreateLabel(dashboardObjectPrefix + "Symbol", xPos, yPos, "Symbol: " + _Symbol, clrWhite, 9, "Arial Bold");
+   yPos += lineHeight + 3;
+   
+   // Separator
+   CreateRectangle(dashboardObjectPrefix + "Sep1", xPos, yPos, 350, 1, clrGray);
+   yPos += 8;
+   
+   // Market Status Section
+   CreateLabel(dashboardObjectPrefix + "RegimeLabel", xPos, yPos, "Market Regime:", DashboardColor, 8);
+   CreateLabel(dashboardObjectPrefix + "Regime", xPos + col2Offset, yPos, "---", clrYellow, 8);
    yPos += lineHeight;
-   CreateLabel(dashboardObjectPrefix + "Bias", xPos, yPos, "Bias: ", DashboardColor, 8);
+   
+   CreateLabel(dashboardObjectPrefix + "BiasLabel", xPos, yPos, "Directional Bias:", DashboardColor, 8);
+   CreateLabel(dashboardObjectPrefix + "Bias", xPos + col2Offset, yPos, "0", clrYellow, 8);
    yPos += lineHeight;
-   CreateLabel(dashboardObjectPrefix + "Score", xPos, yPos, "Score: ", DashboardColor, 8);
+   
+   CreateLabel(dashboardObjectPrefix + "ADXLabel", xPos, yPos, "ADX Strength:", DashboardColor, 8);
+   CreateLabel(dashboardObjectPrefix + "ADX", xPos + col2Offset, yPos, "0.0", clrYellow, 8);
+   yPos += lineHeight + 3;
+   
+   // Separator
+   CreateRectangle(dashboardObjectPrefix + "Sep2", xPos, yPos, 350, 1, clrGray);
+   yPos += 8;
+   
+   if(ShowDetailedScores) {
+      // Signal Scores Section
+      CreateLabel(dashboardObjectPrefix + "ScoresTitle", xPos, yPos, "=== SIGNAL BREAKDOWN ===", clrWhite, 8, "Arial Bold");
+      yPos += lineHeight;
+      
+      CreateLabel(dashboardObjectPrefix + "TrendLabel", xPos, yPos, "Trend:", DashboardColor, 8);
+      CreateLabel(dashboardObjectPrefix + "Trend", xPos + col2Offset, yPos, "0.0", clrYellow, 8);
+      yPos += lineHeight;
+      
+      CreateLabel(dashboardObjectPrefix + "FiboLabel", xPos, yPos, "Fibonacci:", DashboardColor, 8);
+      CreateLabel(dashboardObjectPrefix + "Fibo", xPos + col2Offset, yPos, "0.0", clrYellow, 8);
+      yPos += lineHeight;
+      
+      CreateLabel(dashboardObjectPrefix + "PALabel", xPos, yPos, "Price Action:", DashboardColor, 8);
+      CreateLabel(dashboardObjectPrefix + "PA", xPos + col2Offset, yPos, "0.0", clrYellow, 8);
+      yPos += lineHeight;
+      
+      CreateLabel(dashboardObjectPrefix + "MomentumLabel", xPos, yPos, "Momentum:", DashboardColor, 8);
+      CreateLabel(dashboardObjectPrefix + "Momentum", xPos + col2Offset, yPos, "0.0", clrYellow, 8);
+      yPos += lineHeight;
+      
+      CreateLabel(dashboardObjectPrefix + "DivLabel", xPos, yPos, "Divergence:", DashboardColor, 8);
+      CreateLabel(dashboardObjectPrefix + "Div", xPos + col2Offset, yPos, "0.0", clrYellow, 8);
+      yPos += lineHeight;
+      
+      CreateLabel(dashboardObjectPrefix + "VolLabel", xPos, yPos, "Volatility:", DashboardColor, 8);
+      CreateLabel(dashboardObjectPrefix + "Vol", xPos + col2Offset, yPos, "0.0", clrYellow, 8);
+      yPos += lineHeight;
+      
+      CreateLabel(dashboardObjectPrefix + "QualLabel", xPos, yPos, "Quality:", DashboardColor, 8);
+      CreateLabel(dashboardObjectPrefix + "Qual", xPos + col2Offset, yPos, "0.0", clrYellow, 8);
+      yPos += lineHeight + 3;
+      
+      // Separator
+      CreateRectangle(dashboardObjectPrefix + "Sep3", xPos, yPos, 350, 1, clrGray);
+      yPos += 8;
+   }
+   
+   // Total Signal Score (Large)
+   CreateLabel(dashboardObjectPrefix + "TotalLabel", xPos, yPos, "TOTAL SCORE:", clrWhite, 9, "Arial Bold");
+   CreateLabel(dashboardObjectPrefix + "Total", xPos + col2Offset, yPos, "0.0", clrLime, 10, "Arial Bold");
    yPos += lineHeight;
-   CreateLabel(dashboardObjectPrefix + "Positions", xPos, yPos, "Positions: ", DashboardColor, 8);
+   
+   if(ShowTradeReadiness) {
+      // Trade Readiness Percentage
+      CreateLabel(dashboardObjectPrefix + "ReadinessLabel", xPos, yPos, "Trade Readiness:", clrWhite, 8);
+      CreateLabel(dashboardObjectPrefix + "Readiness", xPos + col2Offset, yPos, "0%", clrYellow, 8);
+      yPos += lineHeight;
+      
+      // Progress Bar
+      CreateRectangle(dashboardObjectPrefix + "ProgressBG", xPos, yPos, 330, 12, clrDarkSlateGray);
+      CreateRectangle(dashboardObjectPrefix + "ProgressBar", xPos + 2, yPos + 2, 1, 8, clrLime);
+      yPos += 18;
+   }
+   
+   // Separator
+   CreateRectangle(dashboardObjectPrefix + "Sep4", xPos, yPos, 350, 1, clrGray);
+   yPos += 8;
+   
+   // Positions Section
+   CreateLabel(dashboardObjectPrefix + "PosLabel", xPos, yPos, "Open Positions:", DashboardColor, 8);
+   CreateLabel(dashboardObjectPrefix + "Positions", xPos + col2Offset, yPos, "0/3", clrYellow, 8);
+   yPos += lineHeight;
+   
+   CreateLabel(dashboardObjectPrefix + "BalLabel", xPos, yPos, "Balance:", DashboardColor, 8);
+   CreateLabel(dashboardObjectPrefix + "Balance", xPos + col2Offset, yPos, "0.00", clrYellow, 8);
+   yPos += lineHeight;
+   
+   CreateLabel(dashboardObjectPrefix + "EquityLabel", xPos, yPos, "Equity:", DashboardColor, 8);
+   CreateLabel(dashboardObjectPrefix + "Equity", xPos + col2Offset, yPos, "0.00", clrYellow, 8);
+   yPos += lineHeight + 3;
+   
+   // Status Indicator
+   CreateLabel(dashboardObjectPrefix + "Status", xPos, yPos, "● MONITORING", clrLime, 8, "Arial Bold");
 }
 
 //+------------------------------------------------------------------+
