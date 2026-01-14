@@ -541,6 +541,17 @@ void OnTick()
    // Analyze market and get signal
    SignalScore signal = AnalyzeMarketAdvanced();
    
+   // Store last signal for dashboard
+   lastSignalScore = signal;
+   
+   // Update reports periodically
+   if(GenerateHTMLReport || GenerateStatusCSV) {
+      if(TimeCurrent() - lastReportUpdate >= ReportUpdateSeconds) {
+         UpdateReports(signal);
+         lastReportUpdate = TimeCurrent();
+      }
+   }
+   
    // Execute trades based on signal quality
    if(signal.totalScore >= MinSignalScore) {
       if(signal.totalScore > 0 && directionalBias > 0) {
