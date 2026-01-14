@@ -443,14 +443,25 @@ int OnInit()
       }
    }
    
-   // Create dashboard
-   if(ShowDashboard) {
-      CreateDashboard();
+   // Initialize status CSV
+   if(GenerateStatusCSV) {
+      InitializeStatusCSV();
    }
    
-   Print("✅ SunskyxAI FiboPro v2.2 initialized successfully");
+   // Initialize HTML report
+   if(GenerateHTMLReport) {
+      InitializeHTMLReport();
+   }
+   
+   // Create dashboard
+   if(ShowDashboard) {
+      CreateEnhancedDashboard();
+   }
+   
+   Print("✅ SunskyxAI FiboPro v2.3 initialized successfully");
    Print("🎯 Target: 70-90% win rate | Risk: ", RiskPercent, "% | RR: 1:", RiskRewardRatio);
    Print("📊 Optimized: MinSignalScore=45 for balanced quality & frequency");
+   Print("📈 Enhanced Dashboard: Real-time scores & multi-chart reporting");
    
    return(INIT_SUCCEEDED);
 }
