@@ -3,12 +3,12 @@
 //|                   Advanced Intelligent Multi-Asset Trading Bot   |
 //|                        Institutional-Grade Expert Advisor        |
 //+------------------------------------------------------------------+
-#property copyright "Sunskyx AI - Version 2.2"
+#property copyright "Sunskyx AI - Version 2.3"
 #property link      "https://sunskyx.ai"
-#property version   "2.20"
+#property version   "2.30"
 #property strict
 #property description "Advanced multi-layer intelligence with institutional-grade risk management"
-#property description "v2.2: Optimized MinSignalScore=45 for balanced quality & frequency"
+#property description "v2.3: Enhanced Dashboard & Multi-Chart Reporting System"
 
 #include <Trade\Trade.mqh>
 
