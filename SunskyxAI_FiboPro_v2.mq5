@@ -437,8 +437,9 @@ int OnInit()
       CreateDashboard();
    }
    
-   Print("✅ SunskyxAI FiboPro v2 initialized successfully");
+   Print("✅ SunskyxAI FiboPro v2.2 initialized successfully");
    Print("🎯 Target: 70-90% win rate | Risk: ", RiskPercent, "% | RR: 1:", RiskRewardRatio);
+   Print("📊 Optimized: MinSignalScore=45 for balanced quality & frequency");
    
    return(INIT_SUCCEEDED);
 }
