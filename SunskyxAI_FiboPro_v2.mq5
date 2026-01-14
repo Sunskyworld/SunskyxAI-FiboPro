@@ -2132,3 +2132,63 @@ void DeleteAllChartObjects()
 }
 
 //+------------------------------------------------------------------+
+//| Initialize Status CSV                                             |
+//+------------------------------------------------------------------+
+void InitializeStatusCSV()
+{
+   string csvFileName = "SunskyxAI_v2_Status_" + _Symbol + "_" + TimeToString(TimeCurrent(), TIME_DATE) + ".csv";
+   statusFileHandle = FileOpen(csvFileName, FILE_WRITE|FILE_CSV|FILE_COMMON, ",");
+   if(statusFileHandle != INVALID_HANDLE) {
+      FileWrite(statusFileHandle, "Timestamp", "Symbol", "Regime", "DirectionalBias", "SignalScore", 
+               "TrendScore", "FibonacciScore", "PriceActionScore", "MomentumScore", 
+               "DivergenceScore", "VolatilityScore", "QualityScore", "OpenPositions", "Balance", "Equity");
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Initialize HTML Report                                            |
+//+------------------------------------------------------------------+
+void InitializeHTMLReport()
+{
+   string htmlFileName = "SunskyxAI_v2_Report_" + _Symbol + ".html";
+   htmlReportHandle = FileOpen(htmlFileName, FILE_WRITE|FILE_TXT|FILE_COMMON);
+   if(htmlReportHandle != INVALID_HANDLE) {
+      FileWrite(htmlReportHandle, "<!DOCTYPE html>");
+      FileWrite(htmlReportHandle, "<html><head><title>SunskyxAI FiboPro v2 - Trading Report</title>");
+      FileWrite(htmlReportHandle, "<style>body{font-family:Arial;margin:20px;} table{border-collapse:collapse;width:100%;} th,td{border:1px solid #ddd;padding:8px;text-align:left;} th{background-color:#f2f2f2;}</style>");
+      FileWrite(htmlReportHandle, "</head><body>");
+      FileWrite(htmlReportHandle, "<h1>SunskyxAI FiboPro v2 - Trading Report</h1>");
+      FileWrite(htmlReportHandle, "<h2>Symbol: " + _Symbol + "</h2>");
+      FileWrite(htmlReportHandle, "<div id='status'></div>");
+      FileWrite(htmlReportHandle, "<table id='signals'><tr><th>Time</th><th>Regime</th><th>Signal Score</th><th>Trend</th><th>Fibonacci</th><th>Price Action</th><th>Momentum</th><th>Positions</th></tr>");
+   }
+}
+
+//+------------------------------------------------------------------+
+//| Update Reports                                                    |
+//+------------------------------------------------------------------+
+void UpdateReports(SignalScore &signal)
+{
+   string timestamp = TimeToString(TimeCurrent(), TIME_DATE|TIME_MINUTES);
+   
+   // Update Status CSV
+   if(GenerateStatusCSV && statusFileHandle != INVALID_HANDLE) {
+      FileWrite(statusFileHandle, timestamp, _Symbol, EnumToString(currentRegime), directionalBias, 
+               signal.totalScore, signal.trendScore, signal.fibonacciScore, signal.priceActionScore,
+               signal.momentumScore, signal.divergenceScore, signal.volatilityScore, signal.qualityScore,
+               CountOpenPositions(), AccountInfoDouble(ACCOUNT_BALANCE), AccountInfoDouble(ACCOUNT_EQUITY));
+      FileFlush(statusFileHandle);
+   }
+   
+   // Update HTML Report
+   if(GenerateHTMLReport && htmlReportHandle != INVALID_HANDLE) {
+      // Rewrite the status section
+      FileSeek(htmlReportHandle, 0, SEEK_END);
+      FileWrite(htmlReportHandle, "<tr><td>" + timestamp + "</td><td>" + EnumToString(currentRegime) + "</td><td>" + 
+               DoubleToString(signal.totalScore, 1) + "</td><td>" + DoubleToString(signal.trendScore, 1) + "</td><td>" +
+               DoubleToString(signal.fibonacciScore, 1) + "</td><td>" + DoubleToString(signal.priceActionScore, 1) + "</td><td>" +
+               DoubleToString(signal.momentumScore, 1) + "</td><td>" + IntegerToString(CountOpenPositions()) + "</td></tr>");
+      FileFlush(htmlReportHandle);
+   }
+}
+//+------------------------------------------------------------------+
